@@ -5,9 +5,13 @@
 #include "Scheduler.hpp"
 
 int main(void) {
-    ClockModule clock;
+    std::vector<std::unique_ptr<ScheduledModule>> scheduled_modules;
+    scheduled_modules.push_back(std::make_unique<ClockModule>());
+
     Scheduler scheduler;
-    scheduler.schedule({SchedulerClock::now(), &clock});
+    for (auto& module : scheduled_modules) {
+        scheduler.schedule({SchedulerClock::now(), module.get()});
+    }
 
     for (;;) {
         auto now = SchedulerClock::now();
