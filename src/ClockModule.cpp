@@ -18,7 +18,7 @@ SchedulerClock::time_point ClockModule::run() {
     block_.text = oss.str();
 
     const auto current_minute = floor<minutes>(wall_now);
-    const auto next_minute = current_minute + minutes{1};
+    const auto next_minute = current_minute + interval_;
     const auto delay = next_minute - wall_now;
 
     return steady_now + duration_cast<SchedulerClock::duration>(delay);
