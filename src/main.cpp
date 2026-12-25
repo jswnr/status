@@ -26,7 +26,11 @@ int main(void) {
 
         auto due = entry.module->run();
 
-        std::cout << entry.module->text() << std::endl;
+        for (auto& module : scheduled_modules) {
+            std::cout << " | ";
+            std::cout << module->text();
+        }
+        std::cout << std::endl;
 
         scheduler.schedule({due, entry.module});
     }
