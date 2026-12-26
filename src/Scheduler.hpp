@@ -21,9 +21,9 @@ struct Later {
 class Scheduler {
 public:
     void schedule(SchedulerEntry entry);
-    void pop();
     bool empty() const;
-    SchedulerEntry top() const;
+    SchedulerClock::time_point due() const;
+    SchedulerEntry pop_top();
     
 private:
     std::priority_queue<SchedulerEntry, std::vector<SchedulerEntry>, Later> entries;

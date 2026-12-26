@@ -4,6 +4,6 @@
 
 class ClockModule : public ScheduledModule {
 public:
-    ClockModule(std::string format);
+    explicit ClockModule(std::string format);
     SchedulerClock::time_point run() override;
 };
