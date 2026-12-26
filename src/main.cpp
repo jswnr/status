@@ -1,3 +1,4 @@
+#include <chrono>
 #include <iostream>
 #include <thread>
 
@@ -7,7 +8,7 @@
 
 int main(void) {
     std::vector<std::unique_ptr<ScheduledModule>> scheduled_modules;
-    scheduled_modules.push_back(std::make_unique<MemoryModule>());
+    scheduled_modules.push_back(std::make_unique<MemoryModule>(std::chrono::seconds{5}));
     scheduled_modules.push_back(std::make_unique<ClockModule>(std::chrono::seconds{60}));
 
     Scheduler scheduler;

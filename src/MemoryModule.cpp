@@ -9,7 +9,6 @@
 SchedulerClock::time_point MemoryModule::run() {
     using namespace std::chrono;
 
-
     std::ifstream file("/proc/meminfo");
     std::string key, unit;
     long long value, total = 0, available = 0;
@@ -29,5 +28,6 @@ SchedulerClock::time_point MemoryModule::run() {
     block_.text = oss.str();
 
     const auto steady_now = SchedulerClock::now();
-    return steady_now + seconds{5};
+
+    return steady_now + interval_;
 }
