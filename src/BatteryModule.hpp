@@ -12,4 +12,5 @@ public:
 
 private:
     std::ifstream capacity_file_;
+    std::ifstream status_file_;
 };

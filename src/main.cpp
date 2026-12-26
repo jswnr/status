@@ -26,9 +26,10 @@ int main() {
 
             auto due = entry.module->run();
 
+            const char* separator = "";
             for (auto& module : scheduled_modules) {
-                std::cout << " | ";
-                std::cout << module->text();
+                std::cout << separator << module->text();
+                separator = " | ";
             }
             std::cout << std::endl;
 
