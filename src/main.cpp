@@ -11,6 +11,7 @@ int main() {
     std::vector<std::unique_ptr<ScheduledModule>> scheduled_modules;
     scheduled_modules.push_back(std::make_unique<MemoryModule>("", std::chrono::seconds{5}));
     scheduled_modules.push_back(std::make_unique<CPULoadModule>("{:.2f} {:.2f} {:.2f}", std::chrono::seconds{5}));
+    scheduled_modules.push_back(std::make_unique<CPUFreqModule>("{} MHz", std::chrono::seconds{5}));
     scheduled_modules.push_back(std::make_unique<ClockModule>("%H:%M"));
 
     Scheduler scheduler;
