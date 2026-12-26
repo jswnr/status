@@ -1,5 +1,5 @@
 #include "Module.hpp"
 
-std::string Module::text(void) const {
+std::string Module::text() const {
     return block_.text;
 }

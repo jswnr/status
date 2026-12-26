@@ -4,14 +4,14 @@ void Scheduler::schedule(SchedulerEntry entry) {
     entries.push(entry);
 }
 
-void Scheduler::pop(void) {
+void Scheduler::pop() {
     entries.pop();
 }
 
-bool Scheduler::empty(void) const {
+bool Scheduler::empty() const {
     return entries.empty();
 }
 
-SchedulerEntry Scheduler::top(void) const {
+SchedulerEntry Scheduler::top() const {
     return entries.top();
 }

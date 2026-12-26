@@ -16,7 +16,7 @@ struct Block {
 class Module {
 public:
     virtual ~Module() = default;
-    std::string text(void) const;
+    std::string text() const;
 
 protected:
     Block block_;
