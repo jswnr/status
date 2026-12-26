@@ -6,7 +6,10 @@ TARGET = status
 $(TARGET): $(SOURCES)
 	$(CXX) $(CXXFLAGS) $(SOURCES) -o $(TARGET)
 
+run: $(TARGET)
+	./$(TARGET)
+
 clean:
 	rm -f $(TARGET)
 
-.PHONY: clean
+.PHONY: run clean
