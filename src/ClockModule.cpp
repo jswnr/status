@@ -7,11 +7,9 @@
 using namespace std::chrono;
 
 ClockModule::ClockModule(std::string format)
-    : ScheduledModule(std::move(format), seconds{1}) {
-    if (format_.back() == 'S') {
+    : ScheduledModule(std::move(format), seconds{60}) {
+    if (format_.find("%S") != std::string::npos) {
         interval_ = seconds{1};
-    } else if (format_.back() == 'M') {
-        interval_ = seconds{60};
     }
 }
 
@@ -27,13 +25,6 @@ SchedulerClock::time_point ClockModule::run() {
     oss << std::put_time(&local_tm, format_.c_str());
     block_.text = oss.str();
 
-    if (interval_ == seconds{60}) {
-        const auto current_minute = floor<minutes>(wall_now);
-        const auto next_minute = current_minute + interval_;
-        const auto delay = next_minute - wall_now;
-
-        return steady_now + duration_cast<SchedulerClock::duration>(delay);
-    }
-    
-    return steady_now + interval_;
+    const auto delay = interval_ - wall_now.time_since_epoch() % interval_;
+    return steady_now + duration_cast<SchedulerClock::duration>(delay);
 }
