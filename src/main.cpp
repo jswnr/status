@@ -17,15 +17,9 @@ int main() {
     }
 
     for (;;) {
-        auto now = SchedulerClock::now();
+        std::this_thread::sleep_until(scheduler.due());
 
-        if (scheduler.top().due > now) {
-            std::this_thread::sleep_until(scheduler.top().due);
-            continue;
-        }
-
-        auto entry = scheduler.top();
-        scheduler.pop();
+        auto entry = scheduler.pop_top();
 
         auto due = entry.module->run();
 
