@@ -8,8 +8,8 @@
 
 int main() {
     std::vector<std::unique_ptr<ScheduledModule>> scheduled_modules;
-    scheduled_modules.push_back(std::make_unique<MemoryModule>(std::chrono::seconds{5}));
-    scheduled_modules.push_back(std::make_unique<ClockModule>(std::chrono::seconds{60}));
+    scheduled_modules.push_back(std::make_unique<MemoryModule>("", std::chrono::seconds{5}));
+    scheduled_modules.push_back(std::make_unique<ClockModule>("%H:%M"));
 
     Scheduler scheduler;
     for (auto& module : scheduled_modules) {
