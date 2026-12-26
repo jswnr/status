@@ -15,9 +15,12 @@ struct Block {
 
 class Module {
 public:
+    Module(std::string format)
+        :format_(format) {}
     virtual ~Module() = default;
     std::string text() const;
 
 protected:
     Block block_;
+    std::string format_;
 };
