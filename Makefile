@@ -1,23 +1,25 @@
 CXX = c++
 CXXFLAGS = -Wall -Wextra -std=c++20
+BUILD_DIR = build
 SOURCES = $(wildcard src/*.cpp)
-OBJECTS = $(SOURCES:.cpp=.o)
+OBJECTS = $(SOURCES:src/%.cpp=$(BUILD_DIR)/%.o)
 TARGET = status
 
-.PHONY: all
+.PHONY: all run clean
 all: $(TARGET)
 
 $(TARGET): $(OBJECTS)
 	$(CXX) $(CXXFLAGS) -o $@ $^
 
-%.o: %.cpp
+$(BUILD_DIR)/%.o: src/%.cpp | $(BUILD_DIR)
 	$(CXX) $(CXXFLAGS) -c $< -o $@
+
+$(BUILD_DIR):
+	mkdir -p $@
 
 run: $(TARGET)
 	./$(TARGET)
 
 clean:
 	rm -f $(TARGET)
-	rm -f $(OBJECTS)
-
-.PHONY: run clean
+	rm -rf $(BUILD_DIR)
