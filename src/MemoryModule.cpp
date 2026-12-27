@@ -14,7 +14,7 @@ MemoryModule::MemoryModule(std::string format,
       file_("/proc/meminfo")
 {
     if (!file_)
-        throw std::runtime_error("cannot memory info file");
+        throw std::runtime_error("cannot open memory info file");
 }
 
 PollingClock::time_point MemoryModule::run() {
