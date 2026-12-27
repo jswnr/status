@@ -1,5 +1,7 @@
 #pragma once
 
+#include <fstream>
+
 #include "PolledModule.hpp"
 
 class CPULoadModule : public PolledModule {
@@ -10,6 +12,9 @@ public:
 
 class CPUFreqModule : public PolledModule {
 public:
-    using PolledModule::PolledModule;
     PollingClock::time_point run() override;
+    explicit CPUFreqModule(std::string format,
+                           std::chrono::seconds interval = std::chrono::seconds{1});
+private:
+    std::fstream file_;
 };
