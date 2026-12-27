@@ -6,7 +6,7 @@
 #include <sstream>
 #include <cmath>
 
-SchedulerClock::time_point MemoryModule::run() {
+PollingClock::time_point MemoryModule::run() {
     using namespace std::chrono;
 
     std::ifstream file("/proc/meminfo");
@@ -27,7 +27,7 @@ SchedulerClock::time_point MemoryModule::run() {
     oss << std::round(percent) << "%";
     block_.text = oss.str();
 
-    const auto steady_now = SchedulerClock::now();
+    const auto steady_now = PollingClock::now();
 
     return steady_now + interval_;
 }

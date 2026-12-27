@@ -1,9 +1,9 @@
 #pragma once
 
-#include "ScheduledModule.hpp"
+#include "PolledModule.hpp"
 
-class ClockModule : public ScheduledModule {
+class ClockModule : public PolledModule {
 public:
     explicit ClockModule(std::string format);
-    SchedulerClock::time_point run() override;
+    PollingClock::time_point run() override;
 };

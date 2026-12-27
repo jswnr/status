@@ -2,13 +2,13 @@
 
 #include <fstream>
 
-#include "ScheduledModule.hpp"
+#include "PolledModule.hpp"
 
-class BatteryModule : public ScheduledModule {
+class BatteryModule : public PolledModule {
 public:
     explicit BatteryModule(std::string format,
                            std::chrono::seconds interval = std::chrono::seconds{1});
-    SchedulerClock::time_point run() override;
+    PollingClock::time_point run() override;
 
 private:
     std::ifstream capacity_file_;

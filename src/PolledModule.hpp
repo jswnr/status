@@ -3,14 +3,14 @@
 #include <chrono>
 
 #include "Module.hpp"
-#include "SchedulerClock.hpp"
+#include "PollingClock.hpp"
 
-class ScheduledModule : public Module {
+class PolledModule : public Module {
 public:
-    explicit ScheduledModule(std::string format,
+    explicit PolledModule(std::string format,
                              std::chrono::seconds interval = std::chrono::seconds{1})
         : Module(std::move(format)), interval_(interval) {}
-    virtual SchedulerClock::time_point run() = 0;
+    virtual PollingClock::time_point run() = 0;
 
 protected:
     std::chrono::seconds interval_;

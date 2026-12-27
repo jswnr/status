@@ -1,15 +1,15 @@
 #pragma once
 
-#include "ScheduledModule.hpp"
+#include "PolledModule.hpp"
 
-class CPULoadModule : public ScheduledModule {
+class CPULoadModule : public PolledModule {
 public:
-    using ScheduledModule::ScheduledModule;
-    SchedulerClock::time_point run() override;
+    using PolledModule::PolledModule;
+    PollingClock::time_point run() override;
 };
 
-class CPUFreqModule : public ScheduledModule {
+class CPUFreqModule : public PolledModule {
 public:
-    using ScheduledModule::ScheduledModule;
-    SchedulerClock::time_point run() override;
+    using PolledModule::PolledModule;
+    PollingClock::time_point run() override;
 };
