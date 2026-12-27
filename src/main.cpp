@@ -8,6 +8,8 @@
 #include "MemoryModule.hpp"
 #include "PollingQueue.hpp"
 
+constexpr auto eps = std::chrono::milliseconds{50};
+
 int main() {
     try {
         std::vector<std::unique_ptr<PolledModule>> polled_modules;
@@ -24,10 +26,15 @@ int main() {
 
         for (;;) {
             std::this_thread::sleep_until(polling_queue.due());
+            auto now = PollingClock::now();
 
-            auto entry = polling_queue.pop_top();
+            while (polling_queue.due() <= now + eps) {
+                auto entry = polling_queue.pop_top();
 
-            auto due = entry.module->run();
+                auto due = entry.module->run();
+
+                polling_queue.add({due, entry.module});
+            }
 
             const char* separator = "";
             for (auto& module : polled_modules) {
@@ -35,8 +42,6 @@ int main() {
                 separator = " | ";
             }
             std::cout << std::endl;
-
-            polling_queue.add({due, entry.module});
         }
     } catch (const std::exception& e) {
         std::cerr << "error: " << e.what() << '\n';
