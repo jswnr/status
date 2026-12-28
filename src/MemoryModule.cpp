@@ -7,6 +7,7 @@
 #include <sstream>
 #include <cmath>
 #include <tuple>
+#include <vector>
 
 using namespace std::chrono;
 
@@ -64,10 +65,11 @@ PollingClock::time_point MemoryModule::run() {
     return steady_now + interval_;
 }
 
-MemoryUsedModule::MemoryUsedModule(std::string format,
+MemoryUsedModule::MemoryUsedModule(std::string format, bool use_si,
                            std::chrono::seconds interval)
     : PolledModule(std::move(format), interval),
-      file_("/proc/meminfo")
+      file_("/proc/meminfo"),
+      use_si_(use_si)
 {
     if (!file_)
         throw std::runtime_error("cannot open memory info file");
@@ -83,10 +85,16 @@ PollingClock::time_point MemoryUsedModule::run() {
     auto [total, available] = parse_meminfo_(file_);
     double used = total - available;
 
-    auto [value, unit] = ScaleUnit(used, 1000, default_unit_, byteScale_SI.size());
+    if (!use_si_)
+        used /= 1.024;
+
+    int multiple = use_si_ ? 1000 : 1024;
+    std::vector<std::string> scale = use_si_ ? byteScale_SI : byteScale;
+
+    auto [value, unit] = ScaleUnit(used, multiple, default_unit_, scale.size());
 
     std::ostringstream oss;
-    oss << std::vformat(format_, std::make_format_args(value, byteScale_SI[unit]));
+    oss << std::vformat(format_, std::make_format_args(value, scale[unit]));
     block_.text = oss.str();
 
     const auto steady_now = PollingClock::now();
