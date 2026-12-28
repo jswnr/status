@@ -61,24 +61,19 @@ MemoryUsedModule::MemoryUsedModule(std::string format, bool use_si,
 {
     if (!file_)
         throw std::runtime_error("cannot open memory info file");
-
-    std::string key, value, unit;
-    file_ >> key >> value >> unit;
-    auto it = std::find(byteScale_SI.begin(), byteScale_SI.end(), unit);
-    default_unit_ = std::distance(byteScale_SI.begin(), it);
 }
 
 PollingClock::time_point MemoryUsedModule::run() {
     auto [total, available] = parse_meminfo_(file_);
     double used = total - available;
 
-    if (!use_si_)
-        used /= 1.024;
+    if (use_si_)
+        used *= 1.024;
 
     int multiple = use_si_ ? 1000 : 1024;
     std::vector<std::string> scale = use_si_ ? byteScale_SI : byteScale;
 
-    auto [value, unit] = ScaleUnit(used, multiple, default_unit_, scale.size());
+    auto [value, unit] = ScaleUnit(used, multiple, 0, scale.size());
 
     std::ostringstream oss;
     oss << std::vformat(format_, std::make_format_args(value, scale[unit]));

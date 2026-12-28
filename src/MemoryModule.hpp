@@ -20,6 +20,5 @@ public:
     PollingClock::time_point run() override;
 private:
     std::ifstream file_;
-    int default_unit_;
     bool use_si_;
 };
