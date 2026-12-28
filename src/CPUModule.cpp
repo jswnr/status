@@ -1,4 +1,5 @@
 #include "CPUModule.hpp"
+#include "ScaleUnit.hpp"
 
 #include <chrono>
 #include <iostream>
@@ -36,10 +37,10 @@ PollingClock::time_point CPUFreqModule::run() {
     long khz;
     if(!(file_ >> khz))
         throw std::runtime_error("cannot parse cpu frequency file");
-    khz /= 1000.0;
 
+    auto [value, unit] = ScaleUnit(khz, 1000, 0, hertzScale.size());
     std::ostringstream oss;
-    oss << std::vformat(format_, std::make_format_args(khz));
+    oss << std::vformat(format_, std::make_format_args(value, hertzScale[unit]));
     block_.text = oss.str();
 
     const auto steady_now = PollingClock::now();
