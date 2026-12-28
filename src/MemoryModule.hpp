@@ -12,3 +12,13 @@ public:
 private:
     std::ifstream file_;
 };
+
+class MemoryUsedModule : public PolledModule {
+public:
+    explicit MemoryUsedModule(std::string format, bool use_si, 
+                          std::chrono::seconds interval = std::chrono::seconds{1});
+    PollingClock::time_point run() override;
+private:
+    std::ifstream file_;
+    bool use_si_;
+};
