@@ -41,19 +41,7 @@ MemoryModule::MemoryModule(std::string format,
 }
 
 PollingClock::time_point MemoryModule::run() {
-    file_.clear();
-    file_.seekg(0);
-
-    std::string key, unit;
-    long long value, total = 0, available = 0;
-    while (file_ >> key >> value >> unit) {
-        if (key == "MemTotal:")     total = value;
-        if (key == "MemAvailable:") available = value;
-    }
-    
-    if (!total || !available)
-        throw std::runtime_error("cannot parse memory info file");
-
+    auto [total, available] = parse_meminfo_(file_);
     double percent = 100.0 * (total - available) / total;
 
     std::ostringstream oss;
@@ -81,7 +69,6 @@ MemoryUsedModule::MemoryUsedModule(std::string format, bool use_si,
 }
 
 PollingClock::time_point MemoryUsedModule::run() {
-
     auto [total, available] = parse_meminfo_(file_);
     double used = total - available;
 
