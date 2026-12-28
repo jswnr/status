@@ -23,7 +23,7 @@ PollingClock::time_point CPULoadModule::run() {
 CPUFreqModule::CPUFreqModule(std::string format,
                            std::chrono::seconds interval)
     : PolledModule(std::move(format), interval),
-      file_("/sys/devices/system/cpu/cpu0/cpufreq/scaling_cur_freq", std::ios::in)
+      file_("/sys/devices/system/cpu/cpu0/cpufreq/scaling_cur_freq")
 {
     if (!file_)
         throw std::runtime_error("cannot open cpu frequency file");

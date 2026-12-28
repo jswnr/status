@@ -11,7 +11,7 @@ using namespace std::chrono;
 MemoryModule::MemoryModule(std::string format,
                            std::chrono::seconds interval)
     : PolledModule(std::move(format), interval),
-      file_("/proc/meminfo", std::ios::in)
+      file_("/proc/meminfo")
 {
     if (!file_)
         throw std::runtime_error("cannot open memory info file");

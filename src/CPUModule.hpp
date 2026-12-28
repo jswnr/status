@@ -16,5 +16,5 @@ public:
     explicit CPUFreqModule(std::string format,
                            std::chrono::seconds interval = std::chrono::seconds{1});
 private:
-    std::fstream file_;
+    std::ifstream file_;
 };
