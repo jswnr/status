@@ -8,6 +8,7 @@
 #include "BatteryModule.hpp"
 #include "CPUModule.hpp"
 #include "ClockModule.hpp"
+#include "CustomModule.hpp"
 #include "MemoryModule.hpp"
 #include "color.hpp"
 
@@ -15,6 +16,7 @@ constexpr auto eps = std::chrono::milliseconds{50};
 
 Status::Status()
     : separator_(" | ") {
+    polled_modules_.push_back(std::make_unique<CustomModule>("uname -n", std::chrono::seconds{5}));
     polled_modules_.push_back(std::make_unique<CPULoadModule>("{:.2f} {:.2f} {:.2f}", std::chrono::seconds{5}));
     polled_modules_.push_back(std::make_unique<CPUFreqModule>("{:.2f} {}", std::chrono::seconds{5}));
     polled_modules_.push_back(std::make_unique<MemoryUsedModule>("{:.2f} {}", false, std::chrono::seconds{5}));
