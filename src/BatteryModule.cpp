@@ -1,18 +1,19 @@
+#include <filesystem>
+
 #include "BatteryModule.hpp"
 #include "color.hpp"
+
+bool BatteryModule::has_battery() {
+    const std::filesystem::path battery_dir{"/sys/class/power_supply/BAT0"};
+    return std::filesystem::exists(battery_dir / "capacity") &&
+           std::filesystem::exists(battery_dir / "status");
+}
 
 BatteryModule::BatteryModule(std::string format,
                              std::chrono::seconds interval)
     : PolledModule(std::move(format), interval),
       capacity_file_("/sys/class/power_supply/BAT0/capacity"),
-      status_file_("/sys/class/power_supply/BAT0/status"){
-    if (!capacity_file_) {
-        throw std::runtime_error("cannot open battery capacity file");
-    }
-    if (!status_file_) {
-        throw std::runtime_error("cannot open battery status file");
-    }
-}
+      status_file_("/sys/class/power_supply/BAT0/status"){}
 
 PollingClock::time_point BatteryModule::run() {
     std::string capacity;

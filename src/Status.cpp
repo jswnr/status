@@ -19,7 +19,11 @@ Status::Status()
     polled_modules_.push_back(std::make_unique<CPUFreqModule>("{:.2f} {}", std::chrono::seconds{5}));
     polled_modules_.push_back(std::make_unique<MemoryUsedModule>("{:.2f} {}", false, std::chrono::seconds{5}));
     polled_modules_.push_back(std::make_unique<MemoryModule>("", std::chrono::seconds{5}));
-    polled_modules_.push_back(std::make_unique<BatteryModule>("", std::chrono::seconds{60}));
+
+    if (BatteryModule::has_battery()) {
+        polled_modules_.push_back(std::make_unique<BatteryModule>("", std::chrono::seconds{60}));
+    }
+    
     polled_modules_.push_back(std::make_unique<ClockModule>("%H:%M"));
 
     for (auto& module : polled_modules_) {
