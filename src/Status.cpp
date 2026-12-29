@@ -1,6 +1,7 @@
 #include "Status.hpp"
 
 #include <chrono>
+#include <format>
 #include <iostream>
 #include <thread>
 
@@ -25,7 +26,20 @@ Status::Status()
     }
 }
 
+void Status::print() const {
+    std::string_view sep = "";
+
+    std::cout << "[";
+    for (auto& module : polled_modules_) {
+        std::cout << std::format(R"({}{{"full_text":"{}"}})", sep, module->full_text());
+        sep = ",";
+    }
+    std::cout << "]," << std::endl;;
+}
+
 void Status::run() {
+    std::cout << R"({"version":1})" << "\n[" << std::endl;
+
     for (;;) {
         std::this_thread::sleep_until(polling_queue_.due());
         auto now = PollingClock::now();
@@ -37,11 +51,15 @@ void Status::run() {
             polling_queue_.add({due, entry.module});
         }
 
+        print();
+
+        /*
         std::string separator = "";
         for (auto& module : polled_modules_) {
             std::cout << separator << module->text();
             separator = separator_;
         }
         std::cout << std::endl;
+        */
     }
 }

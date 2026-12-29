@@ -25,7 +25,7 @@ PollingClock::time_point BatteryModule::run() {
     status_file_.seekg(0);
     std::getline(status_file_, status);
 
-    block_.text = status + " " + capacity + "%";
+    block_.full_text = status + " " + capacity + "%";
 
     return PollingClock::now() + interval_;
 }

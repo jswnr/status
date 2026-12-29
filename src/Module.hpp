@@ -9,7 +9,7 @@ enum class Color {
 };
 
 struct Block {
-    std::string text;
+    std::string full_text;
     Color color;
 };
 
@@ -18,7 +18,7 @@ public:
     Module(std::string format)
         :format_(format) {}
     virtual ~Module() = default;
-    std::string text() const;
+    std::string full_text() const;
 
 protected:
     Block block_;

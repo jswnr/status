@@ -13,6 +13,8 @@ public:
     void run();
 
 private:
+    void print() const;
+
     std::vector<std::unique_ptr<PolledModule>> polled_modules_;
     PollingQueue polling_queue_;
 
