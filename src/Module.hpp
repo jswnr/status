@@ -2,15 +2,11 @@
 
 #include <string>
 
-enum class Color {
-    normal,
-    warning,
-    critical,
-};
+#include "color.hpp"
 
 struct Block {
-    std::string text;
-    Color color;
+    std::string full_text;
+    Color color = Color::normal;
 };
 
 class Module {
@@ -18,7 +14,7 @@ public:
     Module(std::string format)
         :format_(format) {}
     virtual ~Module() = default;
-    std::string text() const;
+    const Block& block() const;
 
 protected:
     Block block_;

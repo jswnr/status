@@ -23,7 +23,7 @@ PollingClock::time_point ClockModule::run() {
 
     std::ostringstream oss;
     oss << std::put_time(&local_tm, format_.c_str());
-    block_.text = oss.str();
+    block_.full_text = oss.str();
 
     const auto delay = interval_ - wall_now.time_since_epoch() % interval_;
     return steady_now + duration_cast<PollingClock::duration>(delay);

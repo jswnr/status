@@ -46,7 +46,7 @@ PollingClock::time_point MemoryModule::run() {
 
     std::ostringstream oss;
     oss << std::round(percent) << "%";
-    block_.text = oss.str();
+    block_.full_text = oss.str();
 
     const auto steady_now = PollingClock::now();
 
@@ -77,7 +77,7 @@ PollingClock::time_point MemoryUsedModule::run() {
 
     std::ostringstream oss;
     oss << std::vformat(format_, std::make_format_args(value, scale[unit]));
-    block_.text = oss.str();
+    block_.full_text = oss.str();
 
     const auto steady_now = PollingClock::now();
 

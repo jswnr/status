@@ -15,7 +15,7 @@ PollingClock::time_point CPULoadModule::run() {
 
     std::ostringstream oss;
     oss << std::vformat(format_, std::make_format_args(avgs[0], avgs[1], avgs[2]));
-    block_.text = oss.str();
+    block_.full_text = oss.str();
 
     const auto steady_now = PollingClock::now();
     return steady_now + interval_;
@@ -41,7 +41,7 @@ PollingClock::time_point CPUFreqModule::run() {
     auto [value, unit] = ScaleUnit(khz, 1000, 0, hertzScale.size());
     std::ostringstream oss;
     oss << std::vformat(format_, std::make_format_args(value, hertzScale[unit]));
-    block_.text = oss.str();
+    block_.full_text = oss.str();
 
     const auto steady_now = PollingClock::now();
     return steady_now + interval_;

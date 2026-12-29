@@ -1,4 +1,5 @@
 #include "BatteryModule.hpp"
+#include "color.hpp"
 
 BatteryModule::BatteryModule(std::string format,
                              std::chrono::seconds interval)
@@ -25,7 +26,19 @@ PollingClock::time_point BatteryModule::run() {
     status_file_.seekg(0);
     std::getline(status_file_, status);
 
-    block_.text = status + " " + capacity + "%";
+    block_.full_text = status + " " + capacity + "%";
+
+    const int percentage = std::stoi(capacity);
+
+    if (percentage >= 60) {
+        block_.color = Color::good;
+    } else if (percentage >= 40) {
+        block_.color = Color::normal;
+    } else if (percentage >= 20) {
+        block_.color = Color::warning;
+    } else {
+        block_.color = Color::critical;
+    }
 
     return PollingClock::now() + interval_;
 }
