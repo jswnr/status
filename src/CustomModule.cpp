@@ -4,9 +4,7 @@
 CustomModule::CustomModule(std::string path,
                            std::chrono::seconds interval)
     : PolledModule("", interval),
-      path_(path)
-{
-}
+      path_(path) {}
 
 PollingClock::time_point CustomModule::run() {
     FILE* pipe = popen(path_.c_str(), "r");

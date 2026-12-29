@@ -46,7 +46,6 @@ PollingClock::time_point CPUFreqModule::run() {
     if(!(file_ >> khz))
         throw std::runtime_error("cannot parse cpu frequency file");
 
-
     auto [value, unit] = ScaleUnit(khz, 1000, 0, hertzScale.size());
     std::ostringstream oss;
     oss << std::vformat(format_, std::make_format_args(value, hertzScale[unit]));
