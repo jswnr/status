@@ -20,7 +20,7 @@ Status::Status()
     polled_modules_.push_back(std::make_unique<CPULoadModule>("{:.2f} {:.2f} {:.2f}", std::chrono::seconds{5}));
     polled_modules_.push_back(std::make_unique<CPUFreqModule>("{:.2f} {}", std::chrono::seconds{5}));
     polled_modules_.push_back(std::make_unique<MemoryUsedModule>("{:.2f} {}", false, std::chrono::seconds{5}));
-    polled_modules_.push_back(std::make_unique<MemoryModule>("", std::chrono::seconds{5}));
+    polled_modules_.push_back(std::make_unique<MemoryModule>("{:.0f}%", std::chrono::seconds{5}));
 
     if (BatteryModule::has_battery()) {
         polled_modules_.push_back(std::make_unique<BatteryModule>("", std::chrono::seconds{60}));

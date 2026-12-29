@@ -45,11 +45,18 @@ PollingClock::time_point MemoryModule::run() {
     double percent = 100.0 * (total - available) / total;
 
     std::ostringstream oss;
-    oss << std::round(percent) << "%";
+    oss << std::vformat(format_, std::make_format_args(percent));
     block_.full_text = oss.str();
+    
+    if (percent < 50) {
+        block_.color = Color::normal;
+    } else if (percent < 80) {
+        block_.color = Color::warning;
+    } else {
+        block_.color = Color::critical;
+    }
 
     const auto steady_now = PollingClock::now();
-
     return steady_now + interval_;
 }
 
