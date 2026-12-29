@@ -1,6 +1,7 @@
 #pragma once
 
 enum class Color {
+    good,
     normal,
     warning,
     critical,
