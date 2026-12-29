@@ -17,5 +17,6 @@ public:
                            std::chrono::seconds interval = std::chrono::seconds{1});
 private:
     std::ifstream file_;
-    int default_unit_;
+    long max_freq_;
+    long min_freq_;
 };
