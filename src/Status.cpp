@@ -9,6 +9,7 @@
 #include "CPUModule.hpp"
 #include "ClockModule.hpp"
 #include "MemoryModule.hpp"
+#include "color.hpp"
 
 constexpr auto eps = std::chrono::milliseconds{50};
 
@@ -31,7 +32,11 @@ void Status::print() const {
 
     std::cout << "[";
     for (auto& module : polled_modules_) {
-        std::cout << std::format(R"({}{{"full_text":"{}"}})", sep, module->full_text());
+        const auto& block = module->block();
+
+        std::cout << std::format(R"({}{{"full_text":"{}","color":"{}"}})",
+                                 sep, block.full_text,
+                                 color_to_hex(block.color));
         sep = ",";
     }
     std::cout << "]," << std::endl;;
