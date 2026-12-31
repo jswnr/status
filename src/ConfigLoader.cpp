@@ -12,42 +12,35 @@
 
 namespace {
 struct ModuleSettings {
-    std::string format;
+    std::optional<std::string> format;
     std::chrono::seconds interval{5};
     bool use_si{false};
-    std::string path;
+    std::optional<std::string> path;
 };
 
 using Factory = std::function<std::unique_ptr<Module>(const ModuleSettings& s)>;
 
 const std::map<std::string, Factory> factories{
     {"Custom", [](const ModuleSettings& s) {
-        //return std::make_unique<CustomModule>("uname -n", std::chrono::seconds{5});
-        return std::make_unique<CustomModule>(s.path, s.interval);
+        return std::make_unique<CustomModule>(s.path.value_or("uname -n"), s.interval);
     }},
     {"CPULoad", [](const ModuleSettings& s) {
-        //return std::make_unique<CPULoadModule>("{:.2f} {:.2f} {:.2f}", std::chrono::seconds{5}); 
-        return std::make_unique<CPULoadModule>(s.format, s.interval); 
+        return std::make_unique<CPULoadModule>(s.format.value_or("{:.2f} {:.2f} {:.2f}"), s.interval);
     }},
     {"CPUFreq", [](const ModuleSettings& s) {
-        //return std::make_unique<CPUFreqModule>("{:.2f} {}", std::chrono::seconds{5});
-        return std::make_unique<CPUFreqModule>(s.format, s.interval);
+        return std::make_unique<CPUFreqModule>(s.format.value_or("{:.2f} {}"), s.interval);
     }},
     {"MemoryUsed", [](const ModuleSettings& s) {
-        //return std::make_unique<MemoryUsedModule>("{:.2f} {}", false, std::chrono::seconds{5});
-        return std::make_unique<MemoryUsedModule>(s.format, s.use_si, s.interval);
+        return std::make_unique<MemoryUsedModule>(s.format.value_or("{:.2f} {}"), s.use_si, s.interval);
     }},
     {"Memory", [](const ModuleSettings& s) {
-        //return std::make_unique<MemoryModule>("{:.0f}%", std::chrono::seconds{5});
-        return std::make_unique<MemoryModule>(s.format, s.interval);
+        return std::make_unique<MemoryModule>(s.format.value_or("{:.0f}%"), s.interval);
     }},
     {"Battery", [](const ModuleSettings& s) {
-        //return std::make_unique<BatteryModule>("{} {}%", std::chrono::seconds{60});
-        return std::make_unique<BatteryModule>(s.format, s.interval);
+        return std::make_unique<BatteryModule>(s.format.value_or("{} {}%"), s.interval);
     }},
     {"Clock", [](const ModuleSettings& s) {
-        //return std::make_unique<ClockModule>("%H:%M");
-        return std::make_unique<ClockModule>(s.format); }},
+        return std::make_unique<ClockModule>(s.format.value_or("%H:%M")); }},
     };
 
     std::string_view trim(std::string_view sv) {
