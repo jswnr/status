@@ -42,7 +42,7 @@ const std::map<std::string, Factory> factories{
         return std::make_unique<MemoryModule>(s.format, s.interval);
     }},
     {"Battery", [](const ModuleSettings& s) {
-        //return std::make_unique<BatteryModule>("", std::chrono::seconds{60});
+        //return std::make_unique<BatteryModule>("{} {}%", std::chrono::seconds{60});
         return std::make_unique<BatteryModule>(s.format, s.interval);
     }},
     {"Clock", [](const ModuleSettings& s) {

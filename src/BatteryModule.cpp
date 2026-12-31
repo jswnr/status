@@ -1,6 +1,8 @@
-#include <filesystem>
-
 #include "BatteryModule.hpp"
+
+#include <filesystem>
+#include <format>
+
 #include "color.hpp"
 
 bool BatteryModule::has_battery() {
@@ -27,7 +29,7 @@ PollingClock::time_point BatteryModule::run() {
     status_file_.seekg(0);
     std::getline(status_file_, status);
 
-    block_.full_text = status + " " + capacity + "%";
+    block_.full_text = std::vformat(format_, std::make_format_args(status, capacity));
 
     const int percentage = std::stoi(capacity);
 
