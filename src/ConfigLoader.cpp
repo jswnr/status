@@ -11,17 +11,44 @@
 #include "MemoryModule.hpp"
 
 namespace {
-using Factory = std::function<std::unique_ptr<Module>()>;
+struct ModuleSettings {
+    std::string format;
+    std::chrono::seconds interval{5};
+    bool use_si{false};
+    std::string path;
+};
+
+using Factory = std::function<std::unique_ptr<Module>(const ModuleSettings& s)>;
 
 const std::map<std::string, Factory> factories{
-    {"Custom", [] { return std::make_unique<CustomModule>("uname -n", std::chrono::seconds{5}); }},
-    {"CPULoad", [] { return std::make_unique<CPULoadModule>("{:.2f} {:.2f} {:.2f}", std::chrono::seconds{5}); }} ,
-    {"CPUFreq", [] { return std::make_unique<CPUFreqModule>("{:.2f} {}", std::chrono::seconds{5}); }},
-    {"MemoryUsed", [] { return std::make_unique<MemoryUsedModule>("{:.2f} {}", false, std::chrono::seconds{5}); }},
-    {"Memory", [] { return std::make_unique<MemoryModule>("{:.0f}%", std::chrono::seconds{5}); }},
-    {"Battery", [] { return std::make_unique<BatteryModule>("", std::chrono::seconds{60}); }},
-    {"Clock", [] { return std::make_unique<ClockModule>("%H:%M"); }},
-};
+    {"Custom", [](const ModuleSettings& s) {
+        //return std::make_unique<CustomModule>("uname -n", std::chrono::seconds{5});
+        return std::make_unique<CustomModule>(s.path, s.interval);
+    }},
+    {"CPULoad", [](const ModuleSettings& s) {
+        //return std::make_unique<CPULoadModule>("{:.2f} {:.2f} {:.2f}", std::chrono::seconds{5}); 
+        return std::make_unique<CPULoadModule>(s.format, s.interval); 
+    }},
+    {"CPUFreq", [](const ModuleSettings& s) {
+        //return std::make_unique<CPUFreqModule>("{:.2f} {}", std::chrono::seconds{5});
+        return std::make_unique<CPUFreqModule>(s.format, s.interval);
+    }},
+    {"MemoryUsed", [](const ModuleSettings& s) {
+        //return std::make_unique<MemoryUsedModule>("{:.2f} {}", false, std::chrono::seconds{5});
+        return std::make_unique<MemoryUsedModule>(s.format, s.use_si, s.interval);
+    }},
+    {"Memory", [](const ModuleSettings& s) {
+        //return std::make_unique<MemoryModule>("{:.0f}%", std::chrono::seconds{5});
+        return std::make_unique<MemoryModule>(s.format, s.interval);
+    }},
+    {"Battery", [](const ModuleSettings& s) {
+        //return std::make_unique<BatteryModule>("", std::chrono::seconds{60});
+        return std::make_unique<BatteryModule>(s.format, s.interval);
+    }},
+    {"Clock", [](const ModuleSettings& s) {
+        //return std::make_unique<ClockModule>("%H:%M");
+        return std::make_unique<ClockModule>(s.format); }},
+    };
 }
 
 std::vector<std::unique_ptr<Module>>
@@ -33,25 +60,57 @@ ConfigLoader::load(const std::filesystem::path& path) const {
 
     std::vector<std::unique_ptr<Module>> modules;
     std::string line;
+    std::string section;
+    ModuleSettings settings;
+
+    auto add_last_module = [&section, &modules, &settings]() {
+        const auto it = factories.find(section);
+        if (it == factories.end()) {
+            throw std::runtime_error("unknown module section: " + section);
+        }
+        
+        if (section != "Battery" || BatteryModule::has_battery()) {
+            modules.push_back(it->second(settings));
+        }
+
+        settings = {};
+    };
 
     while (std::getline(file, line)) {
-        if (line.empty() || line[0] == '#')
+        if (line.empty() || line[0] == '#') {
             continue;
+        }
 
         if (line.front() == '[' && line.back() == ']') {
-            const std::string section = line.substr(1, line.size() - 2);
-
-            if (section == "Battery" && !BatteryModule::has_battery())
-                continue;
-
-            const auto it = factories.find(section);
-            if (it == factories.end()) {
-                throw std::runtime_error("unknown module section: " + section);
+            if (!section.empty()) {
+                add_last_module();
             }
 
-            modules.push_back(it->second());
+            section = line.substr(1, line.size() - 2);
+        } else {
+            const auto eq = line.find('=');
+            if (eq == std::string::npos) {
+                throw std::runtime_error("invalid config line: " + line);
+            }
+
+            const std::string key = line.substr(0, eq);
+            const std::string value = line.substr(eq + 1);
+
+            if (key == "format") {
+                settings.format = value;
+            } else if (key == "path") {
+                settings.path = value;
+            } else if (key == "interval") {
+                settings.interval = std::chrono::seconds{std::stoi(value)};
+            } else if (key == "use_si") {
+                settings.use_si = (value == "true" || value == "1");
+            } else {
+                throw std::runtime_error("unknown setting '" + key + "' in [" + section + "]");
+            }
         }
     }
+
+    add_last_module();
 
     return modules;
 }
