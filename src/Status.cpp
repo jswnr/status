@@ -5,31 +5,23 @@
 #include <iostream>
 #include <thread>
 
-#include "BatteryModule.hpp"
-#include "CPUModule.hpp"
-#include "ClockModule.hpp"
-#include "CustomModule.hpp"
-#include "MemoryModule.hpp"
-#include "color.hpp"
+#include "ConfigLoader.hpp"
 
 constexpr auto eps = std::chrono::milliseconds{50};
 
 Status::Status()
     : separator_(" | ") {
-    polled_modules_.push_back(std::make_unique<CustomModule>("uname -n", std::chrono::seconds{5}));
-    polled_modules_.push_back(std::make_unique<CPULoadModule>("{:.2f} {:.2f} {:.2f}", std::chrono::seconds{5}));
-    polled_modules_.push_back(std::make_unique<CPUFreqModule>("{:.2f} {}", std::chrono::seconds{5}));
-    polled_modules_.push_back(std::make_unique<MemoryUsedModule>("{:.2f} {}", false, std::chrono::seconds{5}));
-    polled_modules_.push_back(std::make_unique<MemoryModule>("{:.0f}%", std::chrono::seconds{5}));
+    ConfigLoader config_loader;
+    modules_ = config_loader.load("config.ini");
 
-    if (BatteryModule::has_battery()) {
-        polled_modules_.push_back(std::make_unique<BatteryModule>("", std::chrono::seconds{60}));
+    for (const auto& module : modules_) {
+        if (auto* polled = dynamic_cast<PolledModule*>(module.get())) {
+            polled_modules_.push_back(polled);
+        }
     }
-    
-    polled_modules_.push_back(std::make_unique<ClockModule>("%H:%M"));
 
     for (auto& module : polled_modules_) {
-        polling_queue_.add({PollingClock::now(), module.get()});
+        polling_queue_.add({PollingClock::now(), module});
     }
 }
 

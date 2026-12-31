@@ -15,7 +15,8 @@ public:
 private:
     void print() const;
 
-    std::vector<std::unique_ptr<PolledModule>> polled_modules_;
+    std::vector<std::unique_ptr<Module>> modules_;
+    std::vector<PolledModule*> polled_modules_;
     PollingQueue polling_queue_;
 
     std::string separator_;
