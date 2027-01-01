@@ -53,15 +53,20 @@ const std::map<std::string, Factory> factories{
 
 std::vector<std::unique_ptr<Module>>
 ConfigLoader::load(const std::filesystem::path& path) const {
+    std::vector<std::unique_ptr<Module>> modules;
+    ModuleSettings settings;
+
     std::ifstream file(path);
     if (!file.is_open()) {
-        throw std::runtime_error("failed to open config file: " + path.string());
+        for (const auto& [name, factory] : factories) {
+            modules.push_back(factory(settings));
+        }
+
+        return modules;
     }
 
-    std::vector<std::unique_ptr<Module>> modules;
     std::string line;
     std::string section;
-    ModuleSettings settings;
 
     auto add_last_module = [&section, &modules, &settings]() {
         const auto it = factories.find(section);
