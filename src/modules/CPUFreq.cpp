@@ -1,39 +1,19 @@
-#include "CPU.hpp"
+#include "CPUFreq.hpp"
 #include "ScaleUnit.hpp"
 
-#include <chrono>
-#include <cmath>
-#include <fstream>
-#include <iostream>
-#include <sstream>
-#include <format>
-
 using namespace std::chrono;
-
-PollingClock::time_point CPULoadModule::run() {
-    double avgs[3];
-    if (getloadavg(avgs, 3) < 0)
-        throw std::runtime_error("cannot get load average");
-
-    std::ostringstream oss;
-    oss << std::vformat(format_, std::make_format_args(avgs[0], avgs[1], avgs[2]));
-    block_.full_text = oss.str();
-
-    const auto steady_now = PollingClock::now();
-    return steady_now + interval_;
-}
 
 CPUFreqModule::CPUFreqModule(std::string format,
                            std::chrono::seconds interval)
     : PolledModule(std::move(format), interval),
       file_("/sys/devices/system/cpu/cpu0/cpufreq/scaling_cur_freq")
 {
-    std::ifstream freqmax("/sys/devices/system/cpu/cpu0/cpufreq/scaling_max_freq");
-    std::ifstream freqmin("/sys/devices/system/cpu/cpu0/cpufreq/scaling_min_freq");
-    if (!file_ || !freqmax || !freqmin )
+    std::ifstream freqmax_file("/sys/devices/system/cpu/cpu0/cpufreq/scaling_max_freq");
+    std::ifstream freqmin_file("/sys/devices/system/cpu/cpu0/cpufreq/scaling_min_freq");
+    if (!file_ || !freqmax_file || !freqmin_file )
         throw std::runtime_error("cannot open cpu frequency file");
-    freqmax >> max_freq_;
-    freqmin >> min_freq_;
+    freqmax_file >> max_freq_;
+    freqmin_file >> min_freq_;
     if (max_freq_ == min_freq_)
         min_freq_ = 0;
 }

@@ -5,7 +5,8 @@
 #include <map>
 
 #include "modules/Battery.hpp"
-#include "modules/CPU.hpp"
+#include "modules/CPUFreq.hpp"
+#include "modules/CPULoad.hpp"
 #include "modules/Clock.hpp"
 #include "modules/Custom.hpp"
 #include "modules/Memory.hpp"
