@@ -1,4 +1,4 @@
-#include "MemoryModule.hpp"
+#include "Memory.hpp"
 #include "ScaleUnit.hpp"
 
 #include <chrono>

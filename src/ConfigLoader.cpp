@@ -4,11 +4,11 @@
 #include <functional>
 #include <map>
 
-#include "BatteryModule.hpp"
-#include "CPUModule.hpp"
-#include "ClockModule.hpp"
-#include "CustomModule.hpp"
-#include "MemoryModule.hpp"
+#include "modules/Battery.hpp"
+#include "modules/CPU.hpp"
+#include "modules/Clock.hpp"
+#include "modules/Custom.hpp"
+#include "modules/Memory.hpp"
 
 namespace {
 struct ModuleSettings {

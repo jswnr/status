@@ -1,4 +1,4 @@
-#include "CPUModule.hpp"
+#include "CPU.hpp"
 #include "ScaleUnit.hpp"
 
 #include <chrono>

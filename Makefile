@@ -1,7 +1,8 @@
 CXX = c++
 CXXFLAGS = -Wall -Wextra -std=c++20
 BUILD_DIR = build
-SOURCES = $(wildcard src/*.cpp)
+INCLUDE = src
+SOURCES = $(wildcard src/*.cpp src/*/*.cpp)
 OBJECTS = $(SOURCES:src/%.cpp=$(BUILD_DIR)/%.o)
 TARGET = status
 
@@ -9,13 +10,11 @@ TARGET = status
 all: $(TARGET)
 
 $(TARGET): $(OBJECTS)
-	$(CXX) $(CXXFLAGS) -o $@ $^
+	$(CXX) $(CXXFLAGS) -I$(INCLUDE) -o $@ $^
 
-$(BUILD_DIR)/%.o: src/%.cpp | $(BUILD_DIR)
-	$(CXX) $(CXXFLAGS) -c $< -o $@
-
-$(BUILD_DIR):
-	mkdir -p $@
+$(BUILD_DIR)/%.o: src/%.cpp
+	@mkdir -p $(@D)
+	$(CXX) $(CXXFLAGS) -I$(INCLUDE) -c $< -o $@
 
 run: $(TARGET)
 	./$(TARGET)

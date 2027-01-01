@@ -1,5 +1,4 @@
-
-#include "CustomModule.hpp"
+#include "Custom.hpp"
 
 CustomModule::CustomModule(std::string path,
                            std::chrono::seconds interval)

@@ -1,4 +1,4 @@
-#include "BatteryModule.hpp"
+#include "Battery.hpp"
 
 #include <filesystem>
 #include <format>
